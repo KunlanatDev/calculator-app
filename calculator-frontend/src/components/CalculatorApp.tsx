@@ -30,7 +30,6 @@ export const CalculatorApp = () => {
     }
 
     if (value === "=") {
-      if (isOperator(display.slice(-1))) return;
       handleSubmit(display);
       return;
     }
@@ -123,7 +122,6 @@ export const CalculatorApp = () => {
           boxShadow: "0 20px 40px rgba(0,0,0,0.08)",
         }}
       >
-        {/* DISPLAY */}
         <Box
           sx={{
             height: 120,
