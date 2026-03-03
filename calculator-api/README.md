@@ -8,6 +8,7 @@
 แค่เปิด Terminal ไว้ที่โฟลเดอร์ `calculator-api` แล้วพิมพ์คำสั่งนี้:
 
 ```bash
+cd calculator-api
 docker compose up postgres -d
 ```
 
