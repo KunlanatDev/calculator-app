@@ -4,7 +4,5 @@ import lombok.Data;
 
 @Data
 public class CalculateRequestDTO {
-    private double a;
-    private double b;
-    private String operator;
+    private String expression;
 }

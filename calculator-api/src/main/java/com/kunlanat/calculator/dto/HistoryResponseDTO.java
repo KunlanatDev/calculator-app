@@ -8,9 +8,7 @@ import java.time.LocalDateTime;
 @Builder
 public class HistoryResponseDTO {
     private Long id;
-    private Double a;
-    private Double b;
-    private String operator;
+    private String expression;
     private Double result;
     private Long executionTime;
     private LocalDateTime createdAt;
