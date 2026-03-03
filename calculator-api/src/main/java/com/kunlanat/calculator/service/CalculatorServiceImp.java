@@ -3,6 +3,7 @@ package com.kunlanat.calculator.service;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import com.kunlanat.calculator.repository.CalculationRepository;
+import com.kunlanat.calculator.utils.Utils;
 import com.kunlanat.calculator.dto.CalculateRequestDTO;
 import com.kunlanat.calculator.dto.CalculateResponseDTO;
 import com.kunlanat.calculator.entities.Calculation;
@@ -20,15 +21,26 @@ public class CalculatorServiceImp implements CalculatorService {
         private final CalculationRepository repository;
 
         public CalculateResponseDTO calculate(CalculateRequestDTO request) {
+
                 long start = System.nanoTime();
-                Expression expression = new ExpressionBuilder(request.getExpression())
+
+                String rawExpression = request.getExpression().replaceAll("\\s+", "");
+
+                if (!rawExpression.matches("[0-9+\\-*/%.()]+")) {
+                        throw new IllegalArgumentException("Invalid expression");
+                }
+
+                String processedExpression = Utils.processPercent(rawExpression);
+
+                Expression expression = new ExpressionBuilder(processedExpression)
                                 .build();
 
                 double result = expression.evaluate();
+
                 long executionTime = (System.nanoTime() - start) / 1_000_000;
 
                 Calculation entity = Calculation.builder()
-                                .expression(request.getExpression())
+                                .expression(rawExpression)
                                 .result(result)
                                 .executionTime(executionTime)
                                 .createdAt(LocalDateTime.now())
