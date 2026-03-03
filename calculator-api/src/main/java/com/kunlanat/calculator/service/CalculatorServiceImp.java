@@ -24,34 +24,45 @@ public class CalculatorServiceImp implements CalculatorService {
 
                 long start = System.nanoTime();
 
-                String rawExpression = request.getExpression().replaceAll("\\s+", "");
+                try {
+                        String rawExpression = request.getExpression().replaceAll("\\s+", "");
 
-                if (!rawExpression.matches("[0-9+\\-*/%.()]+")) {
+                        if (!rawExpression.matches("[0-9+\\-*/%.()]+")) {
+                                throw new IllegalArgumentException("Invalid expression");
+                        }
+
+                        if (rawExpression.matches(".*[+\\-*/]{2,}.*")) {
+                                throw new IllegalArgumentException("Malformed expression");
+                        }
+
+                        String processedExpression = Utils.processPercent(rawExpression);
+
+                        Expression expression = new ExpressionBuilder(processedExpression)
+                                        .build();
+
+                        double result = expression.evaluate();
+
+                        long executionTime = (System.nanoTime() - start) / 1_000_000;
+
+                        Calculation entity = Calculation.builder()
+                                        .expression(rawExpression)
+                                        .result(result)
+                                        .executionTime(executionTime)
+                                        .createdAt(LocalDateTime.now())
+                                        .build();
+
+                        repository.save(entity);
+
+                        return CalculateResponseDTO.builder()
+                                        .result(result)
+                                        .executionTime(executionTime)
+                                        .build();
+
+                } catch (ArithmeticException e) {
+                        throw new IllegalArgumentException("Division by zero");
+                } catch (Exception e) {
                         throw new IllegalArgumentException("Invalid expression");
                 }
-
-                String processedExpression = Utils.processPercent(rawExpression);
-
-                Expression expression = new ExpressionBuilder(processedExpression)
-                                .build();
-
-                double result = expression.evaluate();
-
-                long executionTime = (System.nanoTime() - start) / 1_000_000;
-
-                Calculation entity = Calculation.builder()
-                                .expression(rawExpression)
-                                .result(result)
-                                .executionTime(executionTime)
-                                .createdAt(LocalDateTime.now())
-                                .build();
-
-                repository.save(entity);
-
-                return CalculateResponseDTO.builder()
-                                .result(result)
-                                .executionTime(executionTime)
-                                .build();
         }
 
         public List<HistoryResponseDTO> calculateHistory() {
