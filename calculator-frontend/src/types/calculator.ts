@@ -5,9 +5,7 @@ export interface CalculationResponse {
 
 export interface HistoryItem {
     id: string;
-    a: number;
-    b: number;
-    operator: string;
+    expression: string;
     result: number;
     executionTime: number;
     createdAt: Date;

@@ -1,6 +1,4 @@
 import { Box, Typography, Container } from "@mui/material";
-import { CalculatorForm } from "../components/CalculatorForm";
-import { ResultCard } from "../components/ResultCard";
 import { HistoryTable } from "../components/HistoryTable";
 import CalculateIcon from '@mui/icons-material/Calculate';
 import BasicTabs from "../components/BasicTabs";

@@ -1,14 +1,8 @@
 import axiosClient from "./axiosClient";
 
-export const calculate = async (
-  a: number,
-  b: number,
-  operator: string
-) => {
+export const calculate = async (expression: string) => {
   const response = await axiosClient.post("/api/calculate", {
-    a,
-    b,
-    operator
+    expression
   });
 
   return response.data;
