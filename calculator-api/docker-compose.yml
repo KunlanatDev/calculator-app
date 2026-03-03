@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: calculator-postgres
+    environment:
+      POSTGRES_DB: calculator
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5435:5432"
+
+  backend:
+    build: ./backend
+    container_name: calculator-backend
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: calculator-frontend
+    ports:
+      - "5173:5173"
